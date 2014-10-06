@@ -10,9 +10,7 @@ Once integrated with **GeoFence**, GeoServer will send authorization queries to 
 
 License
 ==================================================
-**GeoFence** core modules and GUI are free and Open Source software, released under the [GPL v3](http://www.gnu.org/licenses/gpl.html) license.
-
-The part of **GeoFence** that shall be installed as a module into GeoServer (the **probe**) is released under the same license as GeoServer (which is [GPL v2.0](http://www.gnu.org/licenses/old-licenses/gpl-2.0.html)), as it implements a GeoServer Java API.
+**GeoFence** core modules and GUI are free and Open Source software, released under the [GPL v2](http://www.gnu.org/licenses/gpl.html) license.
 
 Getting GeoFence
 ==================================================
