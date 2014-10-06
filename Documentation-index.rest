@@ -1,0 +1,24 @@
+Documentation index
+=========================
+
+Reference Documentation
+-------------------------
+Some general documentation about GeoFence.
+
+- `Main concepts <Main-concepts>`_
+- `Architecture (hi level diagram) <General-architecture>`_
+- `Rule overview (diagram) <Rule-overview>`_
+
+User Documentation
+-------------------------
+- `GUI documentation <GeoFence-gui>`_
+- `GeoFence Installation <GeoFence-installation>`_ 
+- `GeoFence Configuration <GeoFence-configuration>`_ **(WIP)**
+- `GeoServer Probe Explained <Geoserver-Probe-Explained>`_ 
+- `REST API <REST-API>`_
+
+Developer Documentation
+-------------------------
+- `Building from source <Building-instructions>`_
+- `Change proposal process  <Change-proposal-process>`_
+- `Change proposals page  <GeoFence-Change-Proposals>`_

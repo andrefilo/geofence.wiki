@@ -1,0 +1,2 @@
+.. image:: http://demo.geo-solutions.it/share/github/geofence/doc/GeoFence_rule.png
+  :target: http://demo.geo-solutions.it/share/github/geofence/doc/GeoFence_rule.svg
