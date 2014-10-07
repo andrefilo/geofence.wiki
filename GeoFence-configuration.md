@@ -137,11 +137,14 @@ geofenceLdapSource.password=secret
 You may want to configure the base layer in the map client in GeoFence.  
 These are the keys you have to set in the ovr file; the values you see here are the default values:
 ```property
-geofenceGlobalConfiguration.baseLayerURL=http://demo1.geo-solutions.it/geoserver-enterprise/wms
-geofenceGlobalConfiguration.baseLayerName=GeoSolutions:ne_shaded
-geofenceGlobalConfiguration.baseLayerTitle=GeoSolutions Natural Earth
-geofenceGlobalConfiguration.baseLayerFormat=image/jpeg
+geofenceGlobalConfiguration.baseLayerURL=http://vmap0.tiles.osgeo.org/wms/vmap0
+geofenceGlobalConfiguration.baseLayerName=Vmap0
+geofenceGlobalConfiguration.baseLayerTitle=OSGeo base map
+geofenceGlobalConfiguration.baseLayerFormat=image/png
 geofenceGlobalConfiguration.baseLayerStyle=
+geofenceGlobalConfiguration.mapCenterLon=0
+geofenceGlobalConfiguration.mapCenterLat=0
+geofenceGlobalConfiguration.mapZoom=2
 ```
 
 # Other config
