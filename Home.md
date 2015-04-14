@@ -16,7 +16,6 @@ Getting GeoFence
 ==================================================
 
 You will need the **GeoFence** .war file, and the probe module to be installed into your GeoServer instance.
-In this list you can find a GeoServer .war file with the GeoFence probe preinstalled.
 
 This is the list of the currently available resources for using **GeoFence**:
 
