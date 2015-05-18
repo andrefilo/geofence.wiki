@@ -27,29 +27,32 @@ and then get into ``src/community/geofence``
 
 # Building GeoFence #
 ### Create the GeoFence DB ###
-   1. Create a PostGIS DB called "geofence" (with PostGis support enabled). You may need to run these commands as user `postgres`.
-```
-createdb geofence
-createlang plpgsql geofence
-psql -d geofence -f /usr/share/postgresql/9.1/contrib/postgis-1.5/postgis.sql
-psql -d geofence -f /usr/share/postgresql/9.1/contrib/postgis-1.5/spatial_ref_sys.sql
-psql -d geofence -f /usr/share/postgresql/9.1/contrib/postgis_comments.sql
-```
-      Your files may be in a different location than `/usr/share/postgresql/9.1/contrib/postgis-1.5/`
-   2. Run the sql script `doc/setup/sql/001_setup_db.sql` on geofence db via `psql -d geofence -f path_to_file`; it will create the users:
-* `geofence` with pw `geofence` 
-* `geofence_test` with pw `geofence_test`
+1. Create a PostGIS DB called "geofence" (with PostGis support enabled). You may need to run these commands as user `postgres`.
 
-      and schemas `geofence` and `geofence_test`. 
-      You may need to run these commands as user `postgres`.
-```
-psql -d geofence -f YOUR_GEOFENCE_DIR/doc/setup/sql/001_setup_db.sql
-```
-   3. Run the sql script `doc/setup/sql/002_create_schema_postgres.sql` on geofence db, geofence schema; it will create the base tables, indices, etc. The `geofence_test` schema will be automatically recreated during tests.
-```
-psql -U geofence -d geofence -f YOUR_GEOFENCE_DIR/doc/setup/sql/002_create_schema_postgres.sql
-```
-Note that you are logging in postgres as user`geofence`, so you will be asked for user password, that's set as `geofence` as noted above.
+  ```
+  createdb geofence
+  createlang plpgsql geofence
+  psql -d geofence -f /usr/share/postgresql/9.1/contrib/postgis-1.5/postgis.sql
+  psql -d geofence -f /usr/share/postgresql/9.1/contrib/postgis-1.5/spatial_ref_sys.sql
+  psql -d geofence -f /usr/share/postgresql/9.1/contrib/postgis_comments.sql
+  ```
+   Your files may be in a different location than `/usr/share/postgresql/9.1/contrib/postgis-1.5/`
+2. Run the sql script `doc/setup/sql/001_setup_db.sql` on geofence db via `psql -d geofence -f path_to_file`; it will create the users:
+  * `geofence` with pw `geofence` 
+  * `geofence_test` with pw `geofence_test`
+
+  and schemas `geofence` and `geofence_test`. 
+  You may need to run these commands as user `postgres`.
+
+  ```
+  psql -d geofence -f YOUR_GEOFENCE_DIR/doc/setup/sql/001_setup_db.sql
+  ```
+3. Run the sql script `doc/setup/sql/002_create_schema_postgres.sql` on geofence db, geofence schema; it will create the base tables, indices, etc. The `geofence_test` schema will be automatically recreated during tests.
+
+  ```
+  psql -U geofence -d geofence -f YOUR_GEOFENCE_DIR/doc/setup/sql/002_create_schema_postgres.sql
+  ```
+  Note that you are logging in postgres as user`geofence`, so you will be asked for user password, that's set as `geofence` as noted above.
 
 ### Build the webapps ###
 
