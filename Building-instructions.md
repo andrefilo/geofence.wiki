@@ -75,8 +75,6 @@ mvn clean install -Ppostgis
 mvn clean install -Poracle
 ```
 
-**NOTE**: **remember to use Maven 2, Maven 3 is currently not supported**
-
 This will create two wars: 
    * `src/gui/web/target/geofence.war` : the geofence service and GUI webapp (see also ticket #8)
    * `geoserver/web-app/target/geoserver.war` : the geoserver webapp with the proper libs to communicate with geofence
