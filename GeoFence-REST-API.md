@@ -351,18 +351,20 @@ If not null, *page* must be defined as well.
 
     * e.g.
 
-<UserList>
-   <User enabled="true">
-      <id>537</id>
-      <extId>ext_01</extId>
-      <userName>user_01</userName>
-   </User>
-   <User enabled="true">
-      <id>538</id>
-      <extId>ext_02</extId>
-      <userName>user_02</userName>
-   </User>
-</UserList>
+```
+   <UserList>
+       <User enabled="true">
+         <id>537</id>
+          <extId>ext_01</extId>
+          <userName>user_01</userName>
+       </User>
+       <User enabled="true">
+          <id>538</id>
+          <extId>ext_02</extId>
+          <userName>user_02</userName>
+       </User>
+    </UserList>
+```
 
 * HTTP return codes
 
