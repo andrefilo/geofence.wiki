@@ -231,7 +231,6 @@ Inserts a new user into the DB.
 
     * e.g.:
 
-        * 
 ```
 <user enabled="true" admin="false">
     <extId>ext_02</extId>
@@ -490,7 +489,6 @@ Inserts a new usergroup into the DB.
 
     * e.g.:
 
-        * 
 ```
    <userGroup enabled="true">
        <extId>external_id_here</extId>
@@ -713,7 +711,6 @@ Inserts a new instance into the DB.
 
     * e.g.:
 
-        * 
 ```
 <instance>
    <name>sample instance</name>
@@ -1419,5 +1416,5 @@ This operation will delete any existing UserGroup, GSUser, Instance, and Rule. I
 
     * 500: generic internal error
 
-[[TOC]]
+
 
