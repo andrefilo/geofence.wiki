@@ -482,18 +482,21 @@ Inserts a new usergroup into the DB.
 
     * Payload: UserGroup data encoded as text/xml: these are the available fields:
 
-        * enabled: see Group definition in glossary
+        * ``enabled``: see Group definition in glossary
 
-        * name: the group name
+        * ``name``: the group name
 
-        * extId: an external identifier to assign to the user. It’s nullable; if defined, it should be unique. Only informative, not used by GeoFence.
+        * ``extId``: an external identifier to assign to the user. It’s nullable; if defined, it should be unique. Only informative, not used by GeoFence.
 
     * e.g.:
 
-        * <userGroup enabled="true">
-	<extId>external_id_here</extId>
-	<name>sample group</name>
-</userGroup>
+        * 
+```
+   <userGroup enabled="true">
+       <extId>external_id_here</extId>
+	   <name>sample group</name>
+   </userGroup>
+```
 
 * Response: the id of the new group, as a long integer in plain text
 
@@ -517,24 +520,24 @@ Updates info for an existing usergroup.
 
 * Path: either
 
-    * /id/{groupId}  
+    * ``/id/{groupId}``  
 
-    * /name/{groupName}
+    * ``/name/{groupName}``
 
 * Params: 
 
-    * groupId: the id of the group in the DB
+    * ``groupId``: the id of the group in the DB
 
-    * groupName: the name of the group in the DB
+    * ``groupName``: the name of the group in the DB
 
     * Payload: UserGroup, encoded as text/xml. 
 Refer to the Insert operation for the UserGroup encoding.
 Only the fields that should be updated should be set in the payload.
 Note that some fields may not be updated, namely:
 
-        * extId
+        * ``extId``
 
-        * name
+        * ``name``
 
 * HTTP return codes
 
@@ -552,17 +555,17 @@ Note that some fields may not be updated, namely:
 
 * Path: either
 
-    * /id/{groupId}  
+    * ``/id/{groupId}``  
 
-    * /name/{groupName}
+    * ``/name/{groupName}``
 
 * Params: 
 
-    * groupId: the id of the group in the DB
+    * ``groupId``: the id of the group in the DB
 
-    * groupName: the name of the group in the DB
+    * ``groupName``: the name of the group in the DB
 
-    * Query param: cascade: when "true", also removes all Rules referring to given group.
+    * Query param: cascade: when ``"true"``, also removes all Rules referring to given group.
 
 * HTTP return codes
 
@@ -570,7 +573,7 @@ Note that some fields may not be updated, namely:
 
     * 404: group not found
 
-    * 409 conflict: group is referenced in a rule (should not be returned when cascade="true”)
+    * 409 conflict: group is referenced in a rule (should not be returned when ``cascade="true”``)
 
     * 500: generic internal error
 
@@ -584,18 +587,19 @@ Returns an (optionally) paginated list of groups. See also the count operation.
 
 * Optional query params:
 
-    * nameLike 	An optional LIKE filter on the group name.
+    * ``nameLike`` 	An optional LIKE filter on the group name.
 
-    * page 		In a paginated list, the page number, 0-based. 
+    * ``page`` 		In a paginated list, the page number, 0-based. 
 If not null, *entries* must be defined as well.
 
-    * entries*  	*In a paginated list, the number of entries per page. 
+    * ``entries``*  	*In a paginated list, the number of entries per page. 
 If not null, *page* must be defined as well.
 
 * Response: a list of basic data about existing groups, as text/xml
 
     * e.g.
 
+```
 <UserGroupList>
 
    <UserGroup enabled="true">
@@ -623,6 +627,7 @@ If not null, *page* must be defined as well.
    </UserGroup>
 
 </UserGroupList>
+```
 
 * HTTP return codes
 
@@ -636,11 +641,11 @@ Returns the (optionally) filtered count of groups.
 
 * HTTP method: GET
 
-* Path: /count
+* Path: ``/count``
 
 * Optional query params: 	
 
-    * nameLike 	An optional LIKE filter on the group name.
+    * ``nameLike`` 	An optional LIKE filter on the group name.
 
 * Response: the number of groups matching the filter, as integer in text/plain
 
@@ -658,15 +663,15 @@ Returns detailed info on a single group.
 
 * Path: either
 
-    * /id/{groupId}  
+    * ``/id/{groupId}``  
 
-    * /name/{groupName}
+    * ``/name/{groupName}``
 
 * Params: 
 
-    * groupId: the id of the group in the DB
+    * ``groupId``: the id of the group in the DB
 
-    * groupName: the name of the group in the DB
+    * ``groupName``: the name of the group in the DB
 
 * Response: the UserGroup details, as text/xml. Refer to the Insert operation for the Group encoding. 
 
