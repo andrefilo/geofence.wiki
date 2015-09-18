@@ -16,13 +16,13 @@ Description of some basic concepts in GeoFence.
 
 These are the main fields:
 
-* id (long): system id
+* ```id (long)```: system id
 
-* name (string): user name as passed by geoserver
+* ```name (string)```: user name as passed by geoserver
 
-* admin (bool):  tells if the user is an admin; an admin has complete access to all resources with no need of further authorization requests
+* ```admin (bool)```:  tells if the user is an admin; an admin has complete access to all resources with no need of further authorization requests
 
-* enabled(bool): tells if the user is currently enabled. If it is not, it will be treated as a guest user, and only default rules will apply.
+* ```enabled(bool)```: tells if the user is currently enabled. If it is not, it will be treated as a guest user, and only default rules will apply.
 
 ### UserGroup
 
@@ -34,11 +34,11 @@ This concept was also known as "profile" in GeoRepository, but has changed name 
 
 These are the main fields:
 
-* id (long): system id
+* ```id (long)```: system id
 
-* name (string): usergroup name,  defined by the GeoFence admin
+* ```name (string)```: usergroup name,  defined by the GeoFence admin
 
-* enabled(bool): tells if the group is currently enabled. Rules bound to disabled groups will not apply.
+* ```enabled(bool)```: tells if the group is currently enabled. Rules bound to disabled groups will not apply.
 
 ### Instance
 
