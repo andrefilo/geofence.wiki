@@ -701,25 +701,28 @@ Inserts a new instance into the DB.
 
     * Payload: GSInstance data encoded as text/xml: these are the available fields:
 
-        * name: the instance name
+        * ``name``: the instance name
 
-        * description: human readable description of the site.
+        * ``description``: human readable description of the site.
 
-        * baseURL: geoserver full URL, see example
+        * ``baseURL``: geoserver full URL, see example
 
-        * username: geoserver admin username
+        * ``username``: geoserver admin username
 
-        * password: geoserver admin password
+        * ``password``: geoserver admin password
 
     * e.g.:
 
-        * <instance>
+        * 
+```
+<instance>
    <name>sample instance</name>
    <description>sample descr</description>
    <baseURL>http://yourgeoserver/geoserver</baseURL>
    <username>admin</username>
    <password>clearpw</password>
 </instance>
+```
 
 * Response: the id of the new instance, as a long integer in plain text
 
@@ -743,9 +746,9 @@ Updates info for an existing instance.
 
 * Path: either
 
-    * /id/{instanceId}  
+    * ``/id/{instanceId}``  
 
-    * /name/{instanceName}
+    * ``/name/{instanceName}``
 
 * Params: 
 
@@ -776,17 +779,17 @@ Note that some fields may not be updated, namely:
 
 * Path: either
 
-    * /id/{instanceId}  
+    * ``/id/{instanceId}``  
 
-    * /name/{instanceName}
+    * ``/name/{instanceName}``
 
 * Params: 
 
-    * instanceId: the id of the instance in the DB
+    * ``instanceId``: the id of the instance in the DB
 
-    * instanceName: the name of the instance in the DB
+    * ``instanceName``: the name of the instance in the DB
 
-    * Query param: cascade: when "true", also removes all Rules referring to given instance.
+    * Query param: ``cascade``: when ``"true"``, also removes all Rules referring to given instance.
 
 * HTTP return codes
 
@@ -808,18 +811,19 @@ Returns an (optionally) paginated list of instances. See also the count operatio
 
 * Optional query params:
 
-    * nameLike 	An optional LIKE filter on the group name.
+    * ``nameLike`` 	An optional LIKE filter on the group name.
 
-    * page 		In a paginated list, the page number, 0-based. 
+    * ``page`` 		In a paginated list, the page number, 0-based. 
 If not null, *entries* must be defined as well.
 
-    * entries*  	*In a paginated list, the number of entries per page. 
+    * ``entries``*  	*In a paginated list, the number of entries per page. 
 If not null, *page* must be defined as well.
 
 * Response: a list of basic data about existing instances, as text/xml
 
     * e.g.
 
+```
 <GSInstanceList>
 
    <Instance>
@@ -843,6 +847,7 @@ If not null, *page* must be defined as well.
    </Instance>
 
 </GSInstanceList>
+```
 
 * HTTP return codes
 
@@ -860,7 +865,7 @@ Returns the (optionally) filtered count of instances.
 
 * Optional query params: 	
 
-    * nameLike 	An optional LIKE filter on the instance name.
+    * ``nameLike`` 	An optional LIKE filter on the instance name.
 
 * Response: the number of instances matching the filter, as integer in text/plain
 
@@ -878,15 +883,15 @@ Returns detailed info on a single instance.
 
 * Path: either
 
-    * /id/{instanceId}  
+    * ``/id/{instanceId}``  
 
-    * /name/{instanceName}
+    * ``/name/{instanceName}``
 
 * Params: 
 
-    * instanceId: the id of the instance in the DB
+    * ``instanceId``: the id of the instance in the DB
 
-    * instanceName: the name of the instance in the DB
+    * ``instanceName``: the name of the instance in the DB
 
 * Response: the GSInstance details, as text/xml. Refer to the Insert operation for the GSInstance encoding. 
 
@@ -920,14 +925,14 @@ Inserts a new rule into the DB.
 
         * position/@position may be: 
 
-            * fixedPriority: a fixed priority number. 
+            * ``fixedPriority``: a fixed priority number. 
 If a Rule already exists with the same priority value, all existing rules with priority >= value will have their priority incremented by 1.
 
-            * offsetFromTop: integer offset: rule will be added as fromTopth rule from the top, following the ordering by priority value (lowest value is higher priority). 
-E.g. offsetFromTop=0 will create a top-priority rule.
+            * ``offsetFromTop``: integer offset: rule will be added as fromTopth rule from the top, following the ordering by priority value (lowest value is higher priority). 
+E.g. ``offsetFromTop=0`` will create a top-priority rule.
 
-            * offsetFromBottom: similar to fromTop, the rule will be added at the lowest priority, skipping the last fromBottom ones. 
-E.g.:If you already have a catchall rule in last position, you may want to add your new rule as offsetFromBottom=1;
+            * ``offsetFromBottom``: similar to fromTop, the rule will be added at the lowest priority, skipping the last fromBottom ones. 
+E.g.:If you already have a catchall rule in last position, you may want to add your new rule as ``offsetFromBottom=1``;
 
         * attributes/attribute/@access may be: NONE, READONLY, READWRITE
 
@@ -938,6 +943,7 @@ E.g.:If you already have a catchall rule in last position, you may want to add y
         * constraints/type: allowed values are VECTOR or RASTER. It must reflect GS real layer type; it’s needed for internal checks.
 
         * e.g.:
+```
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <rule grant="ALLOW">
     <position value="1" position="offsetFromBottom"/>
@@ -981,6 +987,7 @@ E.g.:If you already have a catchall rule in last position, you may want to add y
         </attributes>
     </constraints>
 </rule>
+```
 
 
 
@@ -1002,11 +1009,11 @@ Updates info for an existing Rule.
 
 * Path:
 
-    * /id/{*ruleId*}  
+    * ``/id/{*ruleId*}``  
 
 * Params: 
 
-    * ruleId: the id of the rule in the DB
+    * ``ruleId``: the id of the rule in the DB
 
     * Payload: Rule data encoded as text/xml. Refer to the Insert operation for the Rule encoding. Note that some fields may not be updated:
 
@@ -1028,11 +1035,11 @@ Updates info for an existing Rule.
 
 * Path:
 
-    * /id/{*ruleId*}  
+    * ``/id/{*ruleId*}``  
 
 * Params: 
 
-    * ruleId: the id of the rule in the DB
+    * ``ruleId``: the id of the rule in the DB
 
 * HTTP return codes
 
@@ -1050,24 +1057,24 @@ The list may optionally be filtered and paginated. For the paginated output, you
 
 Filtering is performed using optional query parameters. You may filter on any field in the *match* set.
 
-Constraints for entities defined in GeoFence (users, groups, instances)  may be defined either using the entity id or the entity name. Constraints on free text *match* fields are only expressed by a filter on the exact string (service, request, workspace, layer). All these kind of filters are put in logical AND; it means that if you define userName=u01&layer=l02 you’ll get only the rules referring to such user and layer. 
+Constraints for entities defined in GeoFence (users, groups, instances)  may be defined either using the entity id or the entity name. Constraints on free text *match* fields are only expressed by a filter on the exact string (service, request, workspace, layer). All these kind of filters are put in logical AND; it means that if you define ``userName=u01&layer=l02`` you’ll get only the rules referring to such user and layer. 
 
-When defining a filter on a field, you may also want to get the rules where such field is not defined at all (rules that will apply when an authorization check is performed); you can do it by using the related *Any parameter: e.g. userName=u01&userAny=true will return all the rules associated to the user "u01" and all the rules with no user associated. 
+When defining a filter on a field, you may also want to get the rules where such field is not defined at all (rules that will apply when an authorization check is performed); you can do it by using the related *Any parameter: e.g. ``userName=u01&userAny=true`` will return all the rules associated to the user "u01" and all the rules with no user associated. 
 
 If you use an *Any parameter with no filter associated to that field, you’ll get only the rules with the default value (*) in that field.
 
 Some examples:
 
-* no filters in the service field
-there will be no filtering in the service field
+* no filters in the ``service`` field
+there will be no filtering in the ``service`` field
 
-* service=WMS
+* ``service=WMS``
 only rules with WMS service will be returned
 
-* serviceAny=true
+* ``serviceAny=true``
 only rules with service="*” will be returned
 
-* service=WMS&serviceAny=true
+* ``service=WMS&serviceAny=true``
 rules with service=WMS and rules with service="*” will be returned
 
 * HTTP method: GET
@@ -1076,50 +1083,51 @@ rules with service=WMS and rules with service="*” will be returned
 
 * Optional query params:
 
-    * userName: filter
+    * ``userName``: filter
 
-    * userId:  filter
+    * ``userId``:  filter
 
-    * userAny: extend the filter to also include rules with no user defined
+    * ``userAny``: extend the filter to also include rules with no user defined
 
-    * groupName: filter
+    * ``groupName``: filter
 
-    * groupId: filter
+    * ``groupId``: filter
 
-    * groupAny: extend the filter to also include rules with no group defined
+    * ``groupAny``: extend the filter to also include rules with no group defined
 
-    * instanceName: filter
+    * ``instanceName``: filter
 
-    * instanceId: filter
+    * ``instanceId``: filter
 
-    * instanceAny: extend the filter to also include rules with no instance defined
+    * ``instanceAny``: extend the filter to also include rules with no instance defined
 
-    * service: 	filter
+    * ``service``: 	filter
 
-    * serviceAny: extend the filter to also include rules with no service defined
+    * ``serviceAny``: extend the filter to also include rules with no service defined
 
-    * request: 	filter
+    * ``request``: 	filter
 
-    * requestAny: extend the filter to also include rules with no request defined
+    * ``requestAny``: extend the filter to also include rules with no request defined
 
-    * workspace:  filter
+    * ``workspace``:  filter
 
-    * workspaceAny: extend the filter to also include rules with no wkspace defined
+    * ``workspaceAny``: extend the filter to also include rules with no workspace defined
 
-    * layer:  filter
+    * ``layer``:  filter
 
-    * layerAny: extend the filter to also include rules with no layer defined
+    * ``layerAny``: extend the filter to also include rules with no layer defined
 
-    * page: In a paginated list, the page number, 0-based. If not null, *entries* must be defined as well.
+    * ``page``: In a paginated list, the page number, 0-based. If not null, *entries* must be defined as well.
 
-    * entries:* *In a paginated list, the number of entries per page. If not null, *page* must be defined as well.
+    * ``entries``:* *In a paginated list, the number of entries per page. If not null, *page* must be defined as well.
 
-    * full: boolean: if "true", also include the layer constraints in the response
+    * ``full``: boolean: if "true", also include the layer constraints in the response
 
 * Response: a list of filtered rules, as text/xml. 
 For nested internal entities (users, groups, instances), both id and name will be provided.
 
     * e.g.
+```
 <RuleList>
     <Rule grant="ALLOW">
         <id>1000</id>
@@ -1157,6 +1165,7 @@ For nested internal entities (users, groups, instances), both id and name will b
         <layer>layer_02</layer>
     </Rule>
 </RuleList>
+```
 
 * HTTP return codes
 
@@ -1172,7 +1181,7 @@ Returns the (optionally) filtered count of rules.
 
 * HTTP method: GET
 
-* Path: /count
+* Path: ``/count``
 
 * Optional query params: 	
 
@@ -1190,15 +1199,15 @@ Returns the (optionally) filtered count of rules.
 
 This operation will perform multiple insert/update/remove operations in a single transaction.
 
-Path: /batch/exec
+Path: ``/batch/exec``
 
-HTTP method: POST 
+HTTP method: ``POST`` 
 
 Payload: an XML Document, here called BatchDocument
 
 ### BatchDocument
 
-BatchDocument is an XML document with a root element <batch>.
+BatchDocument is an XML document with a root element ``<batch>``.
 
 The root element may contain 0..n of the operation elements, in any order, that specify the operations that should be performed on the data base.
 
@@ -1214,11 +1223,13 @@ Parameters in the URL path will be set as attributes in the operation element. T
 
 For instance, an "update user" operation, in the unwrapped service, is performed using a 
 
-PUT in the URL /users/id/{userId}, putting the users details in the payload "XXX".
+PUT in the URL ``/users/id/{userId}``, putting the users details in the payload "XXX".
 
 The equivalent operation element will be 
 
+```
 <operation type="update” service=”users” id=”userId”>*XXX*</operation>
+```
 
 The error conditions that will make the batch stop and rollback are the same ones detailed in the standalone REST operations.
 
@@ -1228,25 +1239,25 @@ The error conditions that will make the batch stop and rollback are the same one
 
 For **users**, **groups** and **instances** this operation element can be used:
 
-* <operation type="delete” service=”*SERVICE*” *IDENTIFIER*/>
+* ``<operation type="delete” service=”*SERVICE*” *IDENTIFIER*/>``
 
 * *SERVICE* may be "users", “groups” or “instances”.
 
 * *IDENTIFIER* may be either:
 
-    * id="*id*”
+    * ``id``="*id*”
 
-    * name="*objectName*”
+    * ``name``="*objectName*”
 
 * BOOL may be either "true" or “false”
 
 * Optional attributes:
 
-    * cascade: boolean; when true, also deletes referring Rules.
+    * ``cascade``: boolean; when true, also deletes referring Rules.
 
 For **rules**, this operation element shall be used:
 
-* <operation type="delete” service=”rules” id=”*ID*”/>
+* ``<operation type="delete” service=”rules” id=”*ID*”/>``
 
 where *ID* is the id of the rule that shall be deleted.
 
@@ -1254,14 +1265,15 @@ where *ID* is the id of the rule that shall be deleted.
 
 All insert operation elements are in the format:
 
-* <operation type="insert” service=”*SERVICE*”>
+* ``<operation type="insert” service=”*SERVICE*”>
     *XML_CONTENT*
-</operation>
+</operation>``
 
 * *SERVICE* should be one in "users", “groups”, “instances”, “rules”.
 
 * The operation element should have as child the *XML_CONTENT* that the related standalone operation would have; it means that the operation element for the creation of a user would be something like:
 
+```
     **<operation type="insert” service=”****_users_****”>**
 
 <user enabled="true">
@@ -1282,37 +1294,43 @@ All insert operation elements are in the format:
 </user>
 
 **    </operation>**
+```
 
 #### Update operations
 
 All update operation elements are in the format:
 
-* <operation type="update” service=”*SERVICE*” *IDENTIFIER*>
+* 
+```
+<operation type="update” service=”*SERVICE*” *IDENTIFIER*>
+
     *XML_CONTENT*
+
 </operation>
+```
 
 * *SERVICE* should be one in "users", “groups”, “instances”, “rules”.
 
 * *IDENTIFIER* may be either:
 
-    * id="*id*”
+    * ``id``="*id*”
 
-    * name="*objectName*” (not allowed for rules)
+    * ``name``="*objectName*” (not allowed for rules)
 
 * The operation element should have as child the *XML_CONTENT* that the related standalone operation would have.
 
 #### Group association
 
-* <operation type="addGroup” service=”users” *USERIDENTIFICATION GROUPIDENTIFICATION*/>
+* ``<operation type="addGroup” service=”users” *USERIDENTIFICATION GROUPIDENTIFICATION*/>``
 Adds a user in a userGroup.
 
     * Attributes:
 
-        * *USERIDENTIFICATION*: (mandatory) either userId or userName
+        * *USERIDENTIFICATION*: (mandatory) either ``userId`` or ``userName``
 
-        * *GROUPIDENTIFICATION*: (mandatory) either groupId or groupName
+        * *GROUPIDENTIFICATION*: (mandatory) either ``groupId`` or ``groupName``
 
-* <operation type="delGroup” service=”users” *USERIDENTIFICATION GROUPIDENTIFICATION*/>
+* ``<operation type="delGroup” service=”users” *USERIDENTIFICATION GROUPIDENTIFICATION*/>``
 Removes a user from a userGroup.
 
     * Attributes:
@@ -1337,7 +1355,7 @@ Administrator accounts will not be inserted into the returned document.
 
 * HTTP method: GET
 
-* Path: /backup
+* Path: ``/backup``
 
 * Params: none
 
@@ -1345,13 +1363,13 @@ Administrator accounts will not be inserted into the returned document.
 
 You may also have a backup copy of a single type of object: these are the paths, with obvious meaning:
 
-* /backup/groups
+* ``/backup/groups``
 
-* /backup/users
+* ``/backup/users``
 
-* /backup/instances
+* ``/backup/instances``
 
-* /backup/rules
+* ``/backup/rules``
 
 Notice that the backup of a single type may be of little use in restoring, since most of the objects will reference to other object types (e.g., a user will refer to usergroups).
 
@@ -1365,7 +1383,7 @@ The CreationDate field will not be preserved, and will be recreated.
 
 * HTTP method: PUT
 
-* Path: /restore
+* Path: ``/restore``
 
 * Params:
 
@@ -1391,7 +1409,7 @@ This operation will delete any existing UserGroup, GSUser, Instance, and Rule. I
 
 * HTTP method: PUT
 
-* Path: /cleanup
+* Path: ``/cleanup``
 
 * Params: none
 
