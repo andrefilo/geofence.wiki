@@ -16,13 +16,13 @@ Description of some basic concepts in GeoFence.
 
 These are the main fields:
 
-* ```id (long)```: system id
+* ``id (long)``: system id
 
-* ```name (string)```: user name as passed by geoserver
+* ``name (string)``: user name as passed by geoserver
 
-* ```admin (bool)```:  tells if the user is an admin; an admin has complete access to all resources with no need of further authorization requests
+* ``admin (bool)``:  tells if the user is an admin; an admin has complete access to all resources with no need of further authorization requests
 
-* ```enabled(bool)```: tells if the user is currently enabled. If it is not, it will be treated as a guest user, and only default rules will apply.
+* ``enabled(bool)``: tells if the user is currently enabled. If it is not, it will be treated as a guest user, and only default rules will apply.
 
 ### UserGroup
 
@@ -34,11 +34,11 @@ This concept was also known as "profile" in GeoRepository, but has changed name 
 
 These are the main fields:
 
-* ```id (long)```: system id
+* ``id (long)``: system id
 
-* ```name (string)```: usergroup name,  defined by the GeoFence admin
+* ``name (string)``: usergroup name,  defined by the GeoFence admin
 
-* ```enabled(bool)```: tells if the group is currently enabled. Rules bound to disabled groups will not apply.
+* ``enabled(bool)``: tells if the group is currently enabled. Rules bound to disabled groups will not apply.
 
 ### Instance
 
@@ -174,10 +174,10 @@ For every operation, there will be details about:
 * the list of params used;
 
     * if no further indication is given, the parameter is a *path parameter*, that is a value that is part of the URL path;
-e.g. in /users/id/{*id*}, {id} is a path parameter, and an instance may be /users/id/100
+e.g. in ``/users/id/{*id*}``, {id} is a path parameter, and an instance may be ``/users/id/100``
 
     * *Query parameter *are usually optional. They are explicitly denoted, such as in *"Query param: cascade: when “true", also removes all Rules referring to given user.”*. They are appended at the end of the URL, separated from the base URL using a “?” character and separated each other by a “&” char. 
-e.g. /users/id/100?cascade=true
+e.g. ``/users/id/100?cascade=true``
 
     * Payload: complex data transferred in the message body of the request.
 
@@ -232,6 +232,7 @@ Inserts a new user into the DB.
     * e.g.:
 
         * 
+```
 <user enabled="true" admin="false">
     <extId>ext_02</extId>
     <name>name_02</name>
@@ -247,6 +248,7 @@ Inserts a new user into the DB.
         </group>
     </groups>
 </user>
+```
 
 * Response: the id of the new user, as a long integer in plain text
 
@@ -272,24 +274,24 @@ Updates info for an existing GSUser.
 
 * Path: either
 
-    * /id/{*userId*}  
+    * ``/id/{*userId*}``  
 
-    * /name/{*userName*}
+    * ``/name/{*userName*}``  
 
 * Params: 
 
-    * userId: the id of the user in the DB
+    * ``userId``: the id of the user in the DB
 
-    * userName: the name of the user in the DB
+    * ``userName``: the name of the user in the DB
 
     * Payload: GSUser, encoded as text/xml. 
 Refer to the Insert operation for the GSUser encoding.
 Only the fields that should be updated should be set in the payload.
 Note that some fields may not be updated, namely:
 
-        * extId
+        * ``extId``
 
-        * name
+        * ``name``
 
 * HTTP return codes
 
@@ -307,9 +309,9 @@ Note that some fields may not be updated, namely:
 
 * Path: either
 
-    * /id/{*userId*}
+    * ``/id/{*userId*}``
 
-    * /name/{*userName*}
+    * ``/name/{*userName*}``
 
 * Params: 
 
@@ -317,7 +319,7 @@ Note that some fields may not be updated, namely:
 
     * userName: 	the name of the user in the DB
 
-    * Query param: cascade: when "true", also removes all Rules referring to given user.
+    * Query param: ``cascade:`` when ``"true"``, also removes all Rules referring to given user.
 
 * HTTP return codes
 
@@ -325,7 +327,7 @@ Note that some fields may not be updated, namely:
 
     * 404: user not found
 
-    * 409 conflict: user is referenced in a rule (should not be returned when cascade="true”)
+    * 409 conflict: user is referenced in a rule (should not be returned when ``cascade="true”``)
 
     * 500: generic internal error
 
@@ -339,12 +341,12 @@ Returns an (optionally) paginated list of users. See also the count operation.
 
 * Optional query params:
 
-    * nameLike 	An optional LIKE filter on the username.
+    * ``nameLike`` 	An optional LIKE filter on the username.
 
-    * page 		In a paginated list, the page number, 0-based. 
+    * ``page`` 		In a paginated list, the page number, 0-based. 
 If not null, *entries* must be defined as well.
 
-    * entries*  	*In a paginated list, the number of entries per page. 
+    * ``entries``*  	*In a paginated list, the number of entries per page. 
 If not null, *page* must be defined as well.
 
 * Response: a list of basic data about existing users, as text/xml
@@ -378,11 +380,11 @@ Returns the (optionally) filtered count of users.
 
 * HTTP method: GET
 
-* Path: /count
+* Path: ``/count``
 
 * Optional query params: 	
 
-    * nameLike 	An optional LIKE filter on the username.
+    * ``nameLike`` 	An optional LIKE filter on the username.
 
 * Response: the number of users matching the filter, as integer in text/plain
 
@@ -400,9 +402,9 @@ Returns detailed info on a single user.
 
 * Path: either
 
-    * /id/{*userId*} 
+    * ``/id/{*userId*}`` 
 
-    * /name/{*userName*}
+    * ``/name/{*userName*}``
 
 * Response: the GSUser details, as text/xml. Refer to the Insert operation for the GSUser encoding. You may not get some fields, such as the password.
 
@@ -422,13 +424,13 @@ Adds a user into a userGroup
 
 * Path: one in
 
-    * /id/{*userId*}/group/id/{*id*}
+    * ``/id/{*userId*}/group/id/{*id*}``
 
-    * /id/{*userId*}/group/name/{*groupName*}
+    * ``/id/{*userId*}/group/name/{*groupName*}``
 
-    * /name/{*userName*}/group/id/{*id*}
+    * ``/name/{*userName*}/group/id/{*id*}``
 
-    * /name/{*userName*}/group/name/{*groupName*}
+    * ``/name/{*userName*}/group/name/{*groupName*}``
 
 * HTTP return codes
 
@@ -446,13 +448,13 @@ Remove a user from userGroup
 
 * Path: one in
 
-    * /id/{*userId*}/group/id/{*id*}
+    * ``/id/{*userId*}/group/id/{*id*}``
 
-    * /id/{*userId*}/group/name/{*groupName*}
+    * ``/id/{*userId*}/group/name/{*groupName*}``
 
-    * /name/{*userName*}/group/id/{*id*}
+    * ``/name/{*userName*}/group/id/{*id*}``
 
-    * /name/{*userName*}/group/name/{*groupName*}
+    * ``/name/{*userName*}/group/name/{*groupName*}``
 
 * HTTP return codes
 
